@@ -1,0 +1,21 @@
+
+server:
+  port: 3000
+
+
+spring:
+  application:
+    name: App_auth
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: dummy-app
+            client-secret: bHoAZjCKFiMkmaTS9IZ0KnbllWXtysZN
+            scope: openid, profile, email
+            authorization-grant-type: authorization_code
+        provider:
+          keycloak:
+            issuer-uri: http://127.0.0.1:8080/realms/app_auth
+            user-name-attribute: preferred_username

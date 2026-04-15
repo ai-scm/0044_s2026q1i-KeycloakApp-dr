@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Keycloak Demo - Inicio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        
+        .emoji {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        .description {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-logout {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .user-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .user-info p {
+            margin: 5px 0;
+            color: #333;
+        }
+        
+        .badge {
+            background: #667eea;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="emoji">🔐</div>
+        <h1>Keycloak Demo App</h1>
+        
+        <div th:if="${authenticated}">
+            <div class="badge">✅ Sesión activa</div>
+            <div class="user-info">
+                <p><strong>Bienvenido,</strong></p>
+                <p style="font-size: 1.2em; color: #667eea;" th:text="${username}">Usuario</p>
+            </div>
+            <a href="/hola-mundo" class="btn btn-primary">🎉 Ver Hola Mundo</a>
+            <a href="/perfil" class="btn btn-secondary">👤 Ver Perfil</a>
+            <a href="/logout" class="btn btn-logout">🚪 Cerrar Sesión</a>
+        </div>
+        
+        <div th:unless="${authenticated}">
+            <div class="badge">🔒 No autenticado</div>
+            <p class="description">
+                Esta es una aplicación de demostración que utiliza Keycloak para autenticación.
+                Inicia sesión con tu cuenta local o con Google.
+            </p>
+            <a href="/hola-mundo" class="btn btn-primary">🚀 Iniciar Sesión</a>
+        </div>
+        
+        <hr>
+        
+        <p style="font-size: 12px; color: #999; margin-top: 20px;">
+            Powered by Keycloak & Spring Boot
+        </p>
+    </div>
+</body>
+</html>
